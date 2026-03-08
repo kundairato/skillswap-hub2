@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Available Skills</h2>
+
+{% for skill in skills %}
+
+<div class="card">
+
+<h3>{{ skill.offer }}</h3>
+
+<p>{{ skill.name }} needs {{ skill.need }}</p>
+
+<a href="/profile/{{ skill.name }}">View Profile</a>
+
+</div>
+
+{% endfor %}
+
+{% if session.get("user") %}
+
+<h3>Offer a Skill</h3>
+
+<form action="/offer" method="POST">
+
+<input name="offer" placeholder="Skill you offer">
+
+<input name="need" placeholder="Skill you need">
+
+<button type="submit">Post Skill</button>
+
+</form>
+
+{% endif %}
+
+{% endblock %}

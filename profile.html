@@ -1,0 +1,15 @@
+<h2>{{ user.username }}'s Profile</h2>
+
+<p>{{ user.bio }}</p>
+
+<p>Average Rating: {{ ratings.avg_rating }}</p>
+
+<form action="/rate/{{ user.username }}" method="POST">
+
+<input type="number" name="rating" min="1" max="5">
+
+<button type="submit">Rate User</button>
+
+</form>
+
+<a href="/message/{{ user.username }}">Send Message</a>

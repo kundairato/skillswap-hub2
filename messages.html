@@ -1,0 +1,15 @@
+<h2>Chat with {{ receiver }}</h2>
+
+<form method="POST">
+
+<input name="message" placeholder="Write message">
+
+<button type="submit">Send</button>
+
+</form>
+
+{% for msg in messages %}
+
+<p>{{ msg.sender }}: {{ msg.message }}</p>
+
+{% endfor %}
